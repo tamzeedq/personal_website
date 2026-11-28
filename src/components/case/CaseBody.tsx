@@ -19,7 +19,7 @@ const CLICK_LOCK_MS = 900
 const INSTANT_LOCK_MS = 100
 
 const labelCls = 'font-mono text-[12px] font-medium text-accent'
-const bodyCls = 'm-0 max-w-[720px] text-[clamp(17px,1.6vw,19px)] leading-[1.6] text-ink-2'
+const bodyCls = 'm-0 max-w-[1000px] text-[clamp(17px,1.6vw,19px)] leading-[1.6] text-ink-2'
 
 const linkCls =
   'underline decoration-[0.06em] underline-offset-[0.18em] transition-colors duration-200 hover:text-accent'
@@ -158,7 +158,7 @@ export default function CaseBody({ project, stack }: Props) {
         </div>
       </aside>
 
-      <div className="flex flex-col gap-[clamp(56px,8vw,80px)]">
+      <div className="flex flex-col gap-[clamp(36px,4vw,52px)]">
         <div ref={(el) => setRef(0, el)} className="flex flex-col gap-[18px]">
           <span className={labelCls}>01/ Overview</span>
           <p className="m-0 text-[clamp(22px,2.2vw,30px)] leading-[1.35] text-pretty">

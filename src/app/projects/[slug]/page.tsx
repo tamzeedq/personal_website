@@ -24,6 +24,23 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   }
 }
 
+/** Average uppercase Big Shoulders glyph width in em, with headroom (measured ≈0.42–0.49). */
+const GLYPH_EM = 0.52
+/** Width of the leading accent dot, which shares a line with the first word. */
+const DOT_EM = 0.25
+
+/**
+ * Title font size that keeps the longest word on one line of its column (so it never breaks
+ * mid-word) and aims to fit the whole name in about two lines, capped at the original
+ * clamp(60px, 11vw, 170px) so short names look as before. `cqi` is the width of the title column, set by `@container`.
+ */
+function titleSize(name: string) {
+  const longest = Math.max(...name.split(/\s+/).map((w) => w.length))
+  const wordFit = `calc(100cqi / ${(longest * GLYPH_EM + DOT_EM).toFixed(2)})`
+  const twoLines = `calc(200cqi / ${(name.length * GLYPH_EM + DOT_EM).toFixed(2)})`
+  return `min(clamp(60px, 11vw, 170px), ${wordFit}, ${twoLines})`
+}
+
 export default async function CaseStudyPage({ params }: Params) {
   const { slug } = await params
   const found = getProject(slug)
@@ -50,9 +67,13 @@ export default async function CaseStudyPage({ params }: Params) {
 
       {/* Title block */}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-end gap-x-[60px] gap-y-[24px] py-[clamp(28px,5vw,40px)]">
-        <div className="flex flex-col gap-[16px]">
+        {/* @container: the title is sized against this column's width (cqi), not the viewport. */}
+        <div className="@container flex flex-col gap-[16px]">
           <span className="font-mono text-[13px] font-medium text-accent">{cur.category}</span>
-          <h1 className="m-0 font-display text-[clamp(60px,11vw,170px)] font-black uppercase leading-[.82] wrap-anywhere text-balance">
+          <h1
+            className="m-0 font-display font-black uppercase leading-[.82] wrap-anywhere text-balance"
+            style={{ fontSize: titleSize(cur.name) }}
+          >
             {/* Leading accent dot marks page and section titles (see ".About me" on the home page). */}
             <span aria-hidden="true" className="text-accent">
               .
